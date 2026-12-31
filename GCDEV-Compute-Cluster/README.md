@@ -1,39 +1,68 @@
 ![GCDEV Compute Cluster — um coordenador ligado a três PCs na rede local](./cluster.svg)
 
-# Vários PCs. Um só painel.
+# GCDEV Compute Cluster
 
-**Em desenvolvimento para Windows** · [Acompanhar o projeto no GitHub](https://github.com/gustavocaldeiradev)
+## Vários PCs. Um só painel.
+
+**Em desenvolvimento para Windows 10 e 11 x64** · **Alpha 0.3.0** · Atualizado a 31 de dezembro de 2026
 
 O teu PC está ocupado a analisar código. O da sala está livre. E se pudesses pôr o segundo a trabalhar sem sair da secretária?
 
-Estou a desenvolver o **GCDEV Compute Cluster** para repartir tarefas entre computadores ligados à mesma rede local. Um *cluster* é um grupo de máquinas que trabalham em conjunto. A ideia é que possas escolher o trabalho, acompanhar cada computador e consultar os resultados num único painel.
+Estou a desenvolver o **GCDEV Compute Cluster**, uma aplicação que permite interligar computadores numa rede local e coordenar tarefas de processamento e inteligência artificial a partir de um único painel. O objetivo é aproveitar melhor o hardware que já temos, incluindo computadores mais antigos.
+
+## Evolução do projeto
+
+| Versão | Principais avanços |
+| --- | --- |
+| Alpha 0.1 | Primeira base de computação distribuída, com um coordenador, agentes na rede local e associação temporária dos computadores. |
+| Alpha 0.2 | Evolução da comunicação entre nós, autorizações persistentes, reconexão automática, distribuição de tarefas e integração local com o Ollama. |
+| **Alpha 0.3.0** | Trabalho de IA em equipa, com vários modelos a contribuir para uma resposta integrada; melhorias na gestão de memória, monitorização e recuperação da ligação após mudanças de IP. |
+
+## O que já é possível na Alpha 0.3.0
+
+- Ligar computadores numa rede local, com descoberta, emparelhamento autorizado e reconexão automática.
+- Distribuir cálculos de CPU entre máquinas e comparar o desempenho do computador principal com o do grupo em testes de números primos e geração de fractais.
+- Acompanhar CPU, RAM e, quando os sensores e contadores estão disponíveis, GPU, VRAM e temperaturas.
+- Consultar e selecionar modelos locais do Ollama em cada computador.
+- Executar pedidos de IA independentes em paralelo, com seleção de até 16 computadores por lote.
+- Criar uma equipa de IA com um coordenador e até cinco agentes selecionados, atribuindo perfis diferentes a cada modelo.
+- Controlar a permanência dos modelos na memória e receber alertas de RAM livre insuficiente.
+- Utilizar uma API local como base para a futura ligação ao GCdev AI.
 
 ## Um pedido, três computadores
 
-Imagina que pedes ao GCdev AI para investigar uma falha numa aplicação. Eis como poderá funcionar a integração que estou a planear.
+A Alpha 0.3.0 introduz um fluxo de colaboração entre modelos:
 
-| Computador | Trabalho em paralelo | O que devolve ao painel |
-| --- | --- | --- |
-| PC principal | Um modelo de IA revê o código alterado | Funções que podem ter causado a falha |
-| PC da sala | Outro modelo analisa os registos de erros | A sequência de eventos antes da falha |
-| PC antigo | O processador executa os testes do projeto | Testes que reproduzem o problema |
+| Etapa | Trabalho |
+| --- | --- |
+| 1. Solução inicial | O modelo de IA do coordenador propõe uma solução. |
+| 2. Revisão em paralelo | Outros modelos analisam a proposta, procuram problemas ou sugerem testes. |
+| 3. Resposta integrada | O coordenador reúne as contribuições e pede ao seu modelo uma resposta final. |
 
-Assim, enquanto um modelo lê o código, os outros computadores já podem procurar pistas. Até uma máquina sem placa gráfica dedicada pode ajudar.
+Uma máquina sem placa gráfica dedicada também pode participar em tarefas compatíveis com os seus recursos. Os modelos e o hardware utilizados podem ser diferentes de computador para computador.
 
-## Como quero que funcione
+## Primeiro marco real: três computadores ligados
 
-1. **Ligar os PCs.** Um pequeno programa em cada computador comunica ao coordenador que está disponível.
-2. **Distribuir o trabalho.** O coordenador encaminha cada tarefa para uma máquina com os recursos necessários.
-3. **Acompanhar os resultados.** O painel mostra o que está em espera, o que está a correr e o que já terminou.
+A 31 de dezembro de 2026, consegui ligar três computadores ao GCDEV Compute Cluster no meu ambiente de testes, com o grupo a funcionar. É um passo importante: o conceito de coordenar várias máquinas a partir de um ponto central já está a sair da fase de ideia.
 
-> **Duas gráficas de 8 GB dão 16 GB para um único modelo?**
->
-> Cada gráfica mantém os seus 8 GB de memória. A vantagem deste desenho é poder executar dois trabalhos independentes ao mesmo tempo, desde que cada um caiba na respetiva máquina.
+O próximo objetivo é aprofundar os testes de desempenho, estabilidade e colaboração entre modelos em hardware real.
 
-## O que vem a seguir
+## O que ainda não é
 
-O primeiro objetivo é tornar fiável a comunicação entre os PCs e acompanhar as tarefas do início ao fim. Depois, quero integrar o **GCdev AI** e testar como diferentes modelos locais podem colaborar no mesmo projeto.
+O cluster distribui tarefas e coordena modelos independentes; não transforma fisicamente a RAM ou a VRAM de vários computadores numa memória única. Ainda não divide um único modelo de IA entre máquinas nem realiza treino distribuído. O código e os testes sugeridos pelos modelos não são executados automaticamente e devem ser revistos.
 
-**Que tarefa darias ao teu segundo PC?** [Segue o desenvolvimento no meu perfil](https://github.com/gustavocaldeiradev) para acompanhar as próximas experiências.
+## Próximos passos
+
+- Reforçar a estabilidade e a recuperação de tarefas após falhas.
+- Melhorar o agendamento e a gestão dos recursos disponíveis.
+- Medir o desempenho em diferentes combinações de CPU e GPU.
+- Integrar o GCdev AI com o cluster para apoiar projetos de programação.
+- Investigar possibilidades de inferência e treino distribuídos a longo prazo.
+
+## Estado do projeto
+
+O GCDEV Compute Cluster encontra-se em **fase Alpha e desenvolvimento ativo**. Esta página é exclusivamente informativa: não constitui um lançamento público do programa, do código-fonte ou dos instaladores.
+
+**Que tarefa darias ao teu segundo PC?** [Acompanha o desenvolvimento no meu perfil do GitHub](https://github.com/gustavocaldeiradev).
 
 — Gustavo Caldeira
