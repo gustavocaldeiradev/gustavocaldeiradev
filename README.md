@@ -1,3 +1,5 @@
+![Happy New Year 2027 — Fogo de artifício sobre o Tejo e a Ponte 25 de Abril, em Lisboa](assets/happy-new-year-2027.webp)
+
 # Gustavo Caldeira
 
 Desenvolvo aplicações independentes para Windows e Android, com foco em jogos, multimédia e automatização. Neste momento estou a aprender Python.
