@@ -1,5 +1,7 @@
 ![GCDEV Compute Cluster — um coordenador ligado a três PCs na rede local](./cluster.svg)
 
+**Português | [English](./README.en.md)**
+
 # GCDEV Compute Cluster
 
 ## Vários PCs. Um só painel.
