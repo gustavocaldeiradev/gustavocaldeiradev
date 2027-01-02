@@ -6,7 +6,7 @@
 
 ## Vários PCs. Um só painel.
 
-**Em desenvolvimento para Windows 10 e 11 x64** · **Alpha 0.3.0** · Atualizado a 31 de dezembro de 2026
+**Em desenvolvimento para Windows 10 e 11 x64** · **Alpha 0.5.0** · Atualizado a 2 de janeiro de 2027
 
 O teu PC está ocupado a analisar código. O da sala está livre. E se pudesses pôr o segundo a trabalhar sem sair da secretária?
 
@@ -18,9 +18,20 @@ Estou a desenvolver o **GCDEV Compute Cluster**, uma aplicação que permite int
 | --- | --- |
 | Alpha 0.1 | Primeira base de computação distribuída, com um coordenador, agentes na rede local e associação temporária dos computadores. |
 | Alpha 0.2 | Evolução da comunicação entre nós, autorizações persistentes, reconexão automática, distribuição de tarefas e integração local com o Ollama. |
-| **Alpha 0.3.0** | Trabalho de IA em equipa, com vários modelos a contribuir para uma resposta integrada; melhorias na gestão de memória, monitorização e recuperação da ligação após mudanças de IP. |
+| Alpha 0.3.0 | Trabalho de IA em equipa, com vários modelos a contribuir para uma resposta integrada; melhorias na gestão de memória, monitorização e recuperação da ligação após mudanças de IP. |
+| Alpha 0.4.0 | Validação Python, testes opcionais em Docker e correções automáticas. |
+| Alpha 0.4.1 | Projetos com vários ficheiros, exportação ZIP e libertação de modelos. |
+| Alpha 0.4.2 | Continuação automática de respostas cortadas, até 32 768 tokens gerados por etapa. |
+| **Alpha 0.5.0** | GCdev Brain: memória local por projeto, planeamento opcional e lições reutilizáveis. |
 
-## O que já é possível na Alpha 0.3.0
+## O que há de novo na Alpha 0.5.0
+
+- Memória SQLite opcional por projeto, com notas editáveis, aprovadas e destinadas a funções específicas.
+- Planeamento inicial opcional, resumos de execução e lições de diagnósticos reconhecidos. Sugestões não verificadas exigem revisão.
+- Exportação de memória em Markdown, armazenamento local e eliminação de projetos.
+- 121 testes automatizados passaram em Linux, incluindo serviços de rede e Ollama simulados. A validação real em Windows, GPU e Docker continua pendente.
+
+## O que o cluster já permite fazer
 
 - Ligar computadores numa rede local, com descoberta, emparelhamento autorizado e reconexão automática.
 - Distribuir cálculos de CPU entre máquinas e comparar o desempenho do computador principal com o do grupo em testes de números primos e geração de fractais.
@@ -47,11 +58,11 @@ Uma máquina sem placa gráfica dedicada também pode participar em tarefas comp
 
 A 31 de dezembro de 2026, consegui ligar três computadores ao GCDEV Compute Cluster no meu ambiente de testes, com o grupo a funcionar. É um passo importante: o conceito de coordenar várias máquinas a partir de um ponto central já está a sair da fase de ideia.
 
-O próximo objetivo é aprofundar os testes de desempenho, estabilidade e colaboração entre modelos em hardware real.
+O próximo objetivo é validar a Alpha 0.5.0 nestes três PCs e evoluir para um quarto nó.
 
 ## O que ainda não é
 
-O cluster distribui tarefas e coordena modelos independentes; não transforma fisicamente a RAM ou a VRAM de vários computadores numa memória única. Ainda não divide um único modelo de IA entre máquinas nem realiza treino distribuído. O código e os testes sugeridos pelos modelos não são executados automaticamente e devem ser revistos.
+O cluster distribui tarefas e coordena modelos independentes; não transforma fisicamente a RAM ou a VRAM de vários computadores numa memória única. Ainda não divide um único modelo de IA entre máquinas nem realiza treino distribuído. O código gerado não é executado diretamente no Windows. O coordenador permite validação opcional com Docker para testes Python compatíveis de um ficheiro. A revisão humana continua necessária; o GCdev Brain fornece contexto em vez de treinar modelos.
 
 ## Próximos passos
 
